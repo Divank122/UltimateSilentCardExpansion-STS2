@@ -60,10 +60,12 @@ public class ThirstyPower : CustomPowerModel
         return Task.CompletedTask;
     }
 
-    public override Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, bool wasRemovalPrevented, float deathAnimLength)
+    // Called by the runtime adapter: declaring either version's override would
+    // make this type incompatible with the other version's virtual method table.
+    internal void AfterCompatibleDeath(Creature creature, bool wasRemovalPrevented)
     {
         if (wasRemovalPrevented)
-            return Task.CompletedTask;
+            return;
 
         if (creature.Side == CombatSide.Enemy)
         {
@@ -73,6 +75,5 @@ public class ThirstyPower : CustomPowerModel
                 ClearAll();
             }
         }
-        return Task.CompletedTask;
     }
 }
